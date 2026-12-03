@@ -1,0 +1,14 @@
+{
+  "name": "exam",
+  "version": "1.0.0",
+  "description": "Drop 6 Machine Learning Fundamentals practical Python scripts into the current working directory.",
+  "bin": "./index.js",
+  "files": [
+    "index.js",
+    "files/"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "license": "MIT"
+}
