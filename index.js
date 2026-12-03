@@ -29,7 +29,10 @@ const stats = { created: 0, overwritten: 0, failed: 0 };
  * reporting each created or overwritten file relative to sourceDir.
  */
 function copyRecursive(src, dest) {
-  fs.mkdirSync(dest, { recursive: true });
+  // Skip mkdirSync when dest already exists (Windows drive roots like D:\ throw EPERM).
+  if (!fs.existsSync(dest)) {
+    fs.mkdirSync(dest, { recursive: true });
+  }
   const entries = fs.readdirSync(src, { withFileTypes: true });
 
   for (const entry of entries) {
