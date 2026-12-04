@@ -1,5 +1,5 @@
 {
-  "name": "exam",
+  "name": "@msccasem3/exam",
   "version": "1.0.0",
   "description": "Drop AI-Oriented Programming practical Python scripts into the current working directory.",
   "bin": "./index.js",
@@ -7,6 +7,9 @@
     "index.js",
     "files/"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=14.0.0"
   },
