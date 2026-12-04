@@ -1,0 +1,110 @@
+MONGODB COMMANDS & UTILITIES QUICK REFERENCE (A - Z)
+======================================================
+
+1. bsondump - Converts a BSON binary file into readable JSON.
+   Ex: bsondump collection.bson
+
+2. db - Shows the name of the currently selected database.
+   Ex: db
+
+3. db.createCollection() - Explicitly creates a new collection with optional settings.
+   Ex: db.createCollection("logCollection", { capped: true, size: 5242880, max: 5000 })
+
+4. db.collection.deleteMany() - Permanently deletes all documents matching the filter.
+   Ex: db.students.deleteMany({ age: { $gte: 18 } })
+
+5. db.collection.deleteOne() - Permanently deletes the first document matching the filter.
+   Ex: db.employees.deleteOne({ name: "Charlie" })
+
+6. db.collection.drop() - Deletes the entire collection and its indexes.
+   Ex: db.SSSIT.drop()
+
+7. db.collection.find() - Queries and returns documents matching a filter (all if empty).
+   Ex: db.employees.find({ salary: { $gt: 50000 } })
+
+8. db.collection.find().pretty() - Displays query results formatted with readable indentation.
+   Ex: db.students.find().pretty()
+
+9. db.collection.insert() - Inserts a single document or an array of documents.
+   Ex: db.movie.insert({ name: "javatpoint" })
+
+10. db.collection.insertMany() - Inserts multiple documents in one batch operation.
+    Ex: db.employees.insertMany([{ name: "Alice", salary: 70000 }, { name: "Bob", salary: 55000 }])
+
+11. db.collection.insertOne() - Inserts a single document and auto-generates _id if omitted.
+    Ex: db.books.insertOne({ title: "The Alchemist", author: "Paulo Coelho", publishedYear: 1988 })
+
+12. db.collection.remove() - Legacy method to delete matching documents (set 1 for single doc).
+    Ex: db.javatpoint.remove({ type: "programming language" }, 1)
+
+13. db.collection.save() - Updates an existing document if _id exists, otherwise inserts a new one.
+    Ex: db.javatpoint.save({ _id: ObjectId("56482d3e27e53d2dbc93cef8"), course: "python" })
+
+14. db.collection.update() - Modifies existing documents matching the selection criteria.
+    Ex: db.javatpoint.update({ course: "java" }, { $set: { course: "android" } })
+
+15. db.collection.updateMany() - Modifies all documents that match the filter condition.
+    Ex: db.employees.updateMany({ position: "Developer" }, { $mul: { salary: 1.10 } })
+
+16. db.collection.updateOne() - Modifies only the first document matching the filter condition.
+    Ex: db.students.updateOne({ name: "John Doe" }, { $set: { course: "Data Science" } })
+
+17. db.dropDatabase() - Permanently deletes the active database and its data files.
+    Ex: db.dropDatabase()
+
+18. mongo - Opens the interactive MongoDB JavaScript shell client.
+    Ex: mongo --host 192.168.1.1 --port 27017
+
+19. mongod - Starts the core MongoDB server daemon process.
+    Ex: mongod --replSet rs0 --dbpath /data/db1 --port 27017 --bind_ip localhost,192.168.1.1
+
+20. mongodump - Creates a binary BSON backup of a database or collection.
+    Ex: mongodump --db company_db --out C:\backups\
+
+21. mongoexport - Exports a collection to JSON, CSV, or TSV text format.
+    Ex: mongoexport --db gfg --collection student --type csv --fields name,age --out C:\students.csv
+
+22. mongofiles - Manages large files stored inside MongoDB GridFS.
+    Ex: mongofiles --db media_db put sample_video.mp4
+
+23. mongoimport - Imports JSON, CSV, or TSV files into a collection.
+    Ex: mongoimport --jsonArray --db gfg --collection student --file H:\students.json
+
+24. mongorestore - Restores a binary BSON backup created by mongodump.
+    Ex: mongorestore --db company_db C:\backups\company_db
+
+25. mongos - Runs the query router daemon for a MongoDB sharded cluster.
+    Ex: mongos --configdb configReplSet/192.168.1.4:27019 --bind_ip localhost,192.168.1.5 --port 27017
+
+26. mongostat - Prints live per-second MongoDB operation and memory stats.
+    Ex: mongostat
+
+27. mongotop - Shows read/write time spent per collection at a set interval.
+    Ex: mongotop 5
+
+28. rs.add() - Adds a new secondary member to an existing replica set.
+    Ex: rs.add("192.168.1.3:27017")
+
+29. rs.initiate() - Initializes a new replica set with its member configuration.
+    Ex: rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "192.168.1.1:27017" }, { _id: 1, host: "192.168.1.2:27017" }] })
+
+30. rs.status() - Displays health, role (PRIMARY/SECONDARY), and state of replica set nodes.
+    Ex: rs.status()
+
+31. sh.addShard() - Registers a shard server or replica set into a sharded cluster.
+    Ex: sh.addShard("shard1/192.168.1.1:27018")
+
+32. sh.enableSharding() - Enables horizontal sharding on the specified database.
+    Ex: sh.enableSharding("myDatabase")
+
+33. sh.shardCollection() - Partitions a collection across shards using a shard key.
+    Ex: sh.shardCollection("myDatabase.myCollection", { shardKey: 1 })
+
+34. show collections - Lists all collections in the current database.
+    Ex: show collections
+
+35. show dbs - Lists all databases on the server and their disk sizes.
+    Ex: show dbs
+
+36. use <database> - Switches to the specified database (created automatically on first insert).
+    Ex: use javatpointdb
